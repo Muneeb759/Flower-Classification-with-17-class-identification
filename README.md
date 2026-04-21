@@ -1,79 +1,42 @@
-# Flower Species Classification with CNN and Transfer Learning
+# Flower Classification Project: 17-Class Identification
 
-This project classifies 17 flower species using TensorFlow/Keras. It includes:
+This project implements a deep learning pipeline to classify 17 different species of flowers using TensorFlow and Keras. The project evolved from a custom-built Convolutional Neural Network (CNN) to a high-performance Transfer Learning model using the Xception architecture.
 
-- A convolutional neural network (CNN) trained from scratch.
-- A transfer learning model using Xception pretrained on ImageNet.
-- Training/validation metric plots.
-- Saved best model checkpoints.
+## Table of Contents
+1. [Dataset](#dataset)
+2. [Model Evolution](#model-evolution)
+3. [Key Optimization Techniques](#key-optimization-techniques)
+4. [Results](#results)
+5. [Usage](#usage)
 
-## Project Highlights
+## Dataset
+- **Source:** [Flower Datasets (Kaggle)](https://www.kaggle.com/datasets/alsaniipe/flowerdatasets)
+- **Classes:** 17 flower categories.
+- **Preprocessing:** 
+  - Images resized to 180x180 pixels.
+  - Data split into Training (80%), Validation (10%), and Test (10%) sets.
+  - Applied Xception-specific scaling and preprocessing.
 
-- Multi-class image classification (17 classes).
-- Data augmentation for better generalization.
-- Efficient dataset loading with `image_dataset_from_directory`.
-- Validation-based model checkpointing and early stopping.
+## Model Evolution
+### Phase 1: Custom CNN from Scratch
+Initially, a 5-layer CNN with Dropout was implemented. While it achieved decent training accuracy, it struggled with generalization on the validation set.
 
-## Classes
+### Phase 2: Transfer Learning (Xception)
+To improve performance, we utilized the **Xception** model pre-trained on ImageNet as a feature extractor. We replaced the top layers with Global Average Pooling and a Softmax output layer tailored for 17 classes.
 
-The project uses the following classes:
+## Key Optimization Techniques
+- **Data Augmentation:** Random flips, rotations, and zooms to increase dataset diversity.
+- **Regularization:** Dropout (0.5) to prevent overfitting.
+- **Early Stopping:** Monitored `val_loss` with a patience of 5 epochs to restore the best weights.
+- **Model Checkpointing:** Automatically saved the best-performing model file (`transfer_learning_flower_model.keras`).
 
-`bluebell`, `buttercup`, `colts_foot`, `cowslip`, `crocus`, `daffodil`, `daisy`, `dandelion`, `fritillary`, `iris`, `lily_valley`, `pansy`, `snowdrop`, `sunflower`, `tigerlily`, `tulip`, `windflower`
+## Results
+- **Test Accuracy:** ~85.29%
+- **Test Loss:** ~0.419
+- The Xception model significantly outperformed the initial CNN, demonstrating the power of pre-trained weights for feature extraction.
 
-## Repository Structure
-
-```text
-.
-├── FlowerDataset.ipynb
-├── convnet_from_scratch.keras
-├── transfer_learning_flower_model.keras
-├── FlowerDataset/
-│   ├── train/
-│   └── validation/
-└── flowers/
-    ├── train/
-    └── validation/
-```
-
-## Requirements
-
-- Python 3.9+
-- TensorFlow 2.x
-- Matplotlib
-
-Install dependencies:
-
-```bash
-pip install tensorflow matplotlib
-```
-
-## How to Run
-
-1. Open `FlowerDataset.ipynb`.
-2. Run cells in order:
-   - Prepare dataset folders.
-   - Build and train CNN from scratch.
-   - Plot training/validation curves.
-   - Build and train transfer learning model (Xception).
-   - Evaluate on test split and plot metrics.
-
-## Models Saved
-
-- `convnet_from_scratch.keras`: best checkpoint for scratch CNN.
-- `transfer_learning_flower_model.keras`: best checkpoint for transfer learning model.
-
-## Notes on Data Splits
-
-- Training data is loaded from `FlowerDataset/train`.
-- Validation and test are created by splitting `FlowerDataset/validation` using `validation_split`.
-
-## Potential Improvements
-
-- Add fine-tuning stage by unfreezing top Xception layers.
-- Add confusion matrix and per-class precision/recall.
-- Move notebook code into modular Python scripts.
-- Add reproducible training config file.
-
-## License
-
-Choose a license before publishing (MIT is a common default for ML experiments).
+## Usage
+To run the training pipeline:
+1. Ensure `kaggle.json` is uploaded for dataset download.
+2. Execute the notebook cells sequentially to unzip the data, define the model, and begin training.
+3. The final model is saved as `transfer_learning_flower_model.keras`.
