@@ -31,8 +31,8 @@ To improve performance, we utilized the **Xception** model pre-trained on ImageN
 - **Model Checkpointing:** Automatically saved the best-performing model file (`transfer_learning_flower_model.keras`).
 
 ## Results
-- **Test Accuracy:** ~85.29%
-- **Test Loss:** ~0.419
+- **Test Accuracy:** ~94.118%
+- **Test Loss:** ~0.272
 - The Xception model significantly outperformed the initial CNN, demonstrating the power of pre-trained weights for feature extraction.
 
 ## Usage
